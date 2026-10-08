@@ -22,8 +22,8 @@ export const content = {
   facts: [
     { label: "Focus", value: "Business & product analytics" },
     { label: "Tools", value: "SQL, Python, Power BI, Excel" },
-    { label: "Based in", value: "Nairobi, Kenya" },
-    { label: "Languages", value: "English, Swahili" },
+    { label: "Based in", value: "Douala, Cameroon" },
+    { label: "Languages", value: "English, French (Billingual )" },
   ],
   skills: [
     { name: "SQL", level: "Advanced", note: "Joins, window functions, CTEs and query tuning." },
