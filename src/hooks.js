@@ -42,3 +42,18 @@ export function useTyped(words, { type = 70, erase = 35, hold = 1400 } = {}) {
 
   return text;
 }
+
+export function useReveal() {
+  const [shown, setShown] = useState(false);
+  const [node, setNode] = useState(null);
+  useEffect(() => {
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") return setShown(true);
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setShown(true); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, [node]);
+  return [setNode, shown];
+}

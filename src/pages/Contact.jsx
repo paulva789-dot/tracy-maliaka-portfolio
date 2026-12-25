@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Section from "../components/Section.jsx";
+import CvButton from "../components/CvButton.jsx";
 import { content } from "../data/content.js";
 
 export default function Contact() {
@@ -22,6 +23,7 @@ export default function Contact() {
           <button className="btn btn-gold" onClick={copy}>{copied ? "Copied!" : "Copy email"}</button>
         </div>
         <div className="btn-row">
+          <CvButton className="btn btn-gold" />
           {links.map((l) => (
             <a key={l.label} className="btn btn-ghost" href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
           ))}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
+import CvButton from "./CvButton.jsx";
 import { content } from "../data/content.js";
 
 const links = [
@@ -45,6 +46,8 @@ export default function Navbar({ theme, onToggle }) {
             </NavLink>
           ))}
         </nav>
+
+        <CvButton className="btn btn-gold nav-cv" />
 
         <button
           className="theme-toggle"

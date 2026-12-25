@@ -6,6 +6,8 @@ export const content = {
   role: "Data Analyst",
   // To use a real photo: put it in /public and set heroPhoto: "/tracy.jpg"
   heroPhoto: "",
+  // Put your CV in /public as Tracy-Maliaka-CV.pdf, then set cvFile to that name.
+  cvFile: "",
   typed: [
     "turns raw data into decisions.",
     "builds clear dashboards.",
@@ -26,14 +28,14 @@ export const content = {
     { label: "Languages", value: "English, French (Billingual )" },
   ],
   skills: [
-    { name: "SQL", level: "Advanced", note: "Joins, window functions, CTEs and query tuning." },
-    { name: "Python", level: "Advanced", note: "pandas, NumPy and matplotlib for analysis." },
-    { name: "Power BI", level: "Advanced", note: "Data models, DAX and interactive dashboards." },
-    { name: "Excel", level: "Advanced", note: "Pivot tables, Power Query and clean models." },
-    { name: "Tableau", level: "Intermediate", note: "Visual exploration and shareable views." },
-    { name: "Statistics", level: "Intermediate", note: "Hypothesis tests, regression and A/B tests." },
-    { name: "Data cleaning", level: "Advanced", note: "Validation, deduplication and documentation." },
-    { name: "Storytelling", level: "Advanced", note: "One-page briefs for non-technical readers." },
+    { name: "SQL", percent: 90, group: "Analysis", level: "Advanced", note: "Joins, window functions, CTEs and query tuning." },
+    { name: "Python", percent: 85, group: "Analysis", level: "Advanced", note: "pandas, NumPy and matplotlib for analysis." },
+    { name: "Power BI", percent: 88, group: "Visualization", level: "Advanced", note: "Data models, DAX and interactive dashboards." },
+    { name: "Excel", percent: 90, group: "Analysis", level: "Advanced", note: "Pivot tables, Power Query and clean models." },
+    { name: "Tableau", percent: 65, group: "Visualization", level: "Intermediate", note: "Visual exploration and shareable views." },
+    { name: "Statistics", percent: 70, group: "Analysis", level: "Intermediate", note: "Hypothesis tests, regression and A/B tests." },
+    { name: "Data cleaning", percent: 88, group: "Analysis", level: "Advanced", note: "Validation, deduplication and documentation." },
+    { name: "Storytelling", percent: 85, group: "Communication", level: "Advanced", note: "One-page briefs for non-technical readers." },
   ],
   projects: [
     {
