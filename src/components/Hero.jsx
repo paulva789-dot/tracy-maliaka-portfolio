@@ -25,11 +25,13 @@ export default function Hero() {
   };
 
   useEffect(() => {
+    // Kept by hand: on leaving, the ref is emptied a moment before the drawing is stopped.
+    const rows = list.current;
     field.current = dotField({
       box: box.current,
       canvas: canvas.current,
-      list: list.current,
-      tracks: () => [...list.current.querySelectorAll(".dots__track")],
+      list: rows,
+      tracks: () => [...rows.querySelectorAll(".dots__track")],
       counts: skills.map((s) => s.percent),
     });
     // Open messy, then clear up once the visitor can see it (on a phone that is after a scroll).
@@ -41,7 +43,7 @@ export default function Hero() {
     }, { threshold: 0.4 });
     waiting.current = io;
     if (still()) field.current.go(true, true);
-    else io.observe(list.current);
+    else io.observe(rows);
     return () => {
       io.disconnect();
       clearTimeout(opening.current);

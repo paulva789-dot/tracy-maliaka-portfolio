@@ -12,6 +12,8 @@ npm run build    # production files in dist/
 
 *Messy data becoming clear.* It shows in three places: one shape (the dot, in the logo, the menu, the lists and every chart), one movement (dots settling into place) and one moment (the start page, where 661 loose dots sort themselves into the skills chart, one dot for each point). Visitors can switch between **Raw** and **Clean** themselves.
 
+The menu is a small chart at the left (a full screen on phones): one dot for each thing on a page. The dots lie loose and fall into line for the page you are on. The numbers come from `content.js`, so the menu follows when projects or skills are added.
+
 Type: Gloock for headings, Albert Sans for everything else. Gold is the background in the light theme and the colour of the data in the dark one. The theme follows the visitor's system until they choose.
 
 ## Fill in the real details
@@ -19,7 +21,7 @@ Type: Gloock for headings, Albert Sans for everything else. Gold is the backgrou
 All text is in `src/data/content.js`:
 
 1. **Email**: `contact.email` is still `tracy@example.com`.
-2. **CV**: put the PDF in `public/` and set `cvFile`. The CV buttons appear by themselves, also in the menu bar.
+2. **CV**: put the PDF in `public/` and set `cvFile`. The CV buttons appear by themselves, also in the menu.
 3. **Photo**: put it in `public/` and set `heroPhoto`. It shows on Home and About.
 4. **LinkedIn and GitHub**: replace `your-profile` and `your-username`. Until then the links stay hidden.
 5. **Projects, experience and studies**: replace the samples, then remove `sample: true` from each one. Until then the page says they are samples.
