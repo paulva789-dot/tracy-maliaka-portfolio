@@ -1,21 +1,40 @@
 import { Link } from "react-router-dom";
+import Closing from "../components/Closing.jsx";
 import Hero from "../components/Hero.jsx";
-import Section from "../components/Section.jsx";
-import SkillsChart from "../components/SkillsChart.jsx";
+import Project from "../components/Project.jsx";
 import { content } from "../data/content.js";
 
 export default function Home() {
+  const [first, ...others] = content.projects;
   return (
     <>
       <Hero />
-      <Section label="01 About" title="A little about me">
-        <p className="lead">{content.shortBio}</p>
-        <Link to="/about" className="btn btn-ghost">Read more</Link>
-      </Section>
-      <Section label="02 Skills" title="Top skills">
-        <div className="card chart-card"><SkillsChart compact /></div>
-        <div className="btn-row"><Link to="/skills" className="btn btn-ghost">All skills</Link></div>
-      </Section>
+      <section className="wrap part intro">
+        <h2>What I do</h2>
+        <div>
+          <p className="big">{content.shortBio}</p>
+          <p className="row">
+            <Link to="/about" className="link">More about me</Link>
+            <Link to="/services" className="link">How I can help</Link>
+          </p>
+        </div>
+      </section>
+      <section className="part wash">
+        <div className="wrap">
+          <Project project={first} />
+          <ul className="more">
+            {others.map((p) => (
+              <li key={p.title}>
+                <Link to="/projects">
+                  <strong>{p.title}</strong>
+                  <span>{p.result}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Closing />
     </>
   );
 }

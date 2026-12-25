@@ -1,24 +1,35 @@
-import Section from "../components/Section.jsx";
+import CvButton from "../components/CvButton.jsx";
+import PageHead from "../components/PageHead.jsx";
 import { content } from "../data/content.js";
 
 export default function Experience() {
+  const list = content.experience;
   return (
-    <Section label="Experience" title="Experience and education">
-      <div className="timeline">
-        {content.experience.map((e, i) => (
-          <article className="card tl-item" key={i}>
-            <div className="tl-head">
-              <small className="tag">{e.kind}</small>
-              <span className="mono">{e.period}</span>
-            </div>
-            <h3>{e.title}</h3>
-            <p className="place">{e.place}</p>
-            <ul>
-              {e.points.map((pt) => <li key={pt}>{pt}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </Section>
+    <>
+      <PageHead title="Experience">
+        {list.some((e) => e.sample) ? "Sample entries for now. The real roles and names will follow." : "Where I have worked and studied."}
+      </PageHead>
+      <section className="wrap part">
+        <ol className="time">
+          {list.map((e, i) => (
+            <li key={i}>
+              <p className="time__when">{e.period}</p>
+              <div>
+                <h2>{e.title}</h2>
+                <p className="soft">{e.place}</p>
+                <ul>
+                  {e.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="row">
+          <CvButton className="btn" />
+        </div>
+      </section>
+    </>
   );
 }

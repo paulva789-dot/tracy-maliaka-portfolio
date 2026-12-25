@@ -1,22 +1,10 @@
-import { content } from "../data/content.js";
+import { asset, content } from "../data/content.js";
 
-export default function CvButton({ className = "btn btn-ghost", download = false }) {
-  const file = content.cvFile;
-  if (!file) {
-    return (
-      <span className={className + " is-disabled"} aria-disabled="true" title="CV file not added yet">
-        CV coming soon
-      </span>
-    );
-  }
-  const href = import.meta.env.BASE_URL + file;
+export default function CvButton({ className = "btn btn--line" }) {
+  if (!content.cvFile) return <span className="soon">CV coming soon</span>;
   return (
-    <a
-      className={className}
-      href={href}
-      {...(download ? { download: true } : { target: "_blank", rel: "noreferrer" })}
-    >
-      {download ? "Download CV" : "View CV"}
+    <a className={className} href={asset(content.cvFile)} target="_blank" rel="noreferrer">
+      View my CV
     </a>
   );
 }

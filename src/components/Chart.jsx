@@ -1,57 +1,89 @@
-// Tiny inline SVG charts, coloured by the theme tokens.
-export default function Chart({ type, data }) {
-  const W = 220, H = 90;
-  const max = Math.max(...data);
+/** Project charts. Every value is written out, so nothing depends on colour or on guessing. */
+const WIDE = 5;
 
-  if (type === "bar") {
-    const bw = W / data.length;
-    return (
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Bar chart">
-        {data.map((v, i) => {
-          const h = (v / max) * (H - 8);
-          return (
-            <rect key={i} x={i * bw + 6} y={H - h} width={bw - 12} height={h} rx="4"
-              fill="var(--gold)" opacity={0.45 + (i / data.length) * 0.55} />
-          );
-        })}
-      </svg>
-    );
-  }
+/** Columns of dots: one dot is one unit. */
+function Bars({ data, labels }) {
+  return (
+    <ol className="bars">
+      {data.map((v, i) => {
+        const rows = Math.ceil(v / WIDE);
+        return (
+          <li key={labels[i]}>
+            <b>{v}</b>
+            <svg viewBox={`0 0 ${WIDE} ${rows}`} aria-hidden="true">
+              {Array.from({ length: v }, (_, n) => (
+                <circle key={n} cx={(n % WIDE) + 0.5} cy={rows - Math.floor(n / WIDE) - 0.5} r="0.38" />
+              ))}
+            </svg>
+            <span>{labels[i]}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
-  if (type === "line") {
-    const step = W / (data.length - 1);
-    const pts = data.map((v, i) => [i * step, H - 6 - (v / max) * (H - 14)]);
-    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
-    return (
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Line chart">
-        <path d={`${d} L ${W} ${H} L 0 ${H} Z`} fill="var(--gold)" opacity="0.14" />
-        <path d={d} fill="none" stroke="var(--gold)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        {pts.map((p, i) => (
-          <circle key={i} cx={p[0]} cy={p[1]} r="3.5" fill="var(--surface)" stroke="var(--gold)" strokeWidth="2" />
+/** Points joined by a line, on a scale that starts at zero. */
+function Line({ data, labels }) {
+  const top = Math.max(...data) * 1.2;
+  const at = data.map((v, i) => [(i / (data.length - 1)) * 100, 100 - (v / top) * 100]);
+  return (
+    <div className="line">
+      <div className="line__plot">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points={at.map((p) => p.join(",")).join(" ")} />
+        </svg>
+        <ol>
+          {data.map((v, i) => (
+            <li key={labels[i]} style={{ left: at[i][0] + "%", top: at[i][1] + "%" }}>
+              <span className="sr-only">{labels[i]}: </span>
+              <b>{v}</b>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p aria-hidden="true">
+        <span>{labels[0]}</span>
+        <span>{labels[labels.length - 1]}</span>
+      </p>
+    </div>
+  );
+}
+
+/** Parts of a whole: a hundred dots, one for each percent. */
+function Parts({ data, labels }) {
+  const kinds = data.flatMap((v, i) => Array(v).fill(i));
+  return (
+    <div className="parts">
+      <svg viewBox="0 0 20 5" aria-hidden="true">
+        {kinds.map((k, n) => (
+          <circle key={n} className={"part-" + k} cx={Math.floor(n / 5) + 0.5} cy={(n % 5) + 0.5} r={k === 2 ? 0.32 : 0.38} />
         ))}
       </svg>
-    );
-  }
+      <ul>
+        {data.map((v, i) => (
+          <li key={labels[i]}>
+            <svg viewBox="0 0 1 1" aria-hidden="true">
+              <circle className={"part-" + i} cx=".5" cy=".5" r={i === 2 ? 0.36 : 0.42} />
+            </svg>
+            <b>{v}%</b> {labels[i]}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-  // donut
-  const total = data.reduce((a, b) => a + b, 0);
-  const r = 32, c = 2 * Math.PI * r;
-  let offset = 0;
-  const shades = [1, 0.62, 0.32];
+const KINDS = { bar: Bars, line: Line, parts: Parts };
+
+export default function Chart({ type, data, labels, title, sample }) {
+  const Kind = KINDS[type];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Donut chart">
-      <g transform={`translate(${W / 2} ${H / 2}) rotate(-90)`}>
-        {data.map((v, i) => {
-          const len = (v / total) * c;
-          const el = (
-            <circle key={i} r={r} fill="none" stroke="var(--gold)" strokeWidth="16"
-              strokeDasharray={`${len - 2} ${c - len + 2}`} strokeDashoffset={-offset}
-              opacity={shades[i % shades.length]} />
-          );
-          offset += len;
-          return el;
-        })}
-      </g>
-    </svg>
+    <figure className="figure">
+      <figcaption>
+        {title}.{sample && " Sample data."}
+      </figcaption>
+      <Kind data={data} labels={labels} />
+    </figure>
   );
 }

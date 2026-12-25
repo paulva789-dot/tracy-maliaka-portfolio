@@ -1,18 +1,22 @@
-import Section from "../components/Section.jsx";
+import Closing from "../components/Closing.jsx";
+import PageHead from "../components/PageHead.jsx";
 import { content } from "../data/content.js";
 
 export default function Services() {
   return (
-    <Section label="Services" title="How I can help">
-      <div className="grid grid-4">
-        {content.services.map((s, i) => (
-          <article className="card" key={s.title}>
-            <small className="mono">0{i + 1}</small>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </article>
-        ))}
-      </div>
-    </Section>
+    <>
+      <PageHead title="How I can help">Take one of these, or all of them in a row.</PageHead>
+      <section className="wrap part">
+        <ul className="help">
+          {content.services.map((s) => (
+            <li key={s.title}>
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <Closing title="Tell me what you want to know." />
+    </>
   );
 }

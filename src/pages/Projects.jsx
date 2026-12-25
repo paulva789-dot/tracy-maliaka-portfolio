@@ -1,21 +1,18 @@
-import Section from "../components/Section.jsx";
-import Chart from "../components/Chart.jsx";
+import Closing from "../components/Closing.jsx";
+import PageHead from "../components/PageHead.jsx";
+import Project from "../components/Project.jsx";
 import { content } from "../data/content.js";
 
 export default function Projects() {
   return (
-    <Section label="Projects" title="Selected case studies" intro="Sample projects. Replace with real work.">
-      <div className="grid grid-3">
+    <>
+      <PageHead title="Projects">What was asked, what I did and what changed.</PageHead>
+      <div className="wrap projects">
         {content.projects.map((p) => (
-          <article className="card project" key={p.title}>
-            <div className="chart-box"><Chart type={p.chart} data={p.data} /></div>
-            <small className="tag">{p.tag}</small>
-            <h3>{p.title}</h3>
-            <p>{p.summary}</p>
-            <p className="result">{p.result}</p>
-          </article>
+          <Project key={p.title} project={p} />
         ))}
       </div>
-    </Section>
+      <Closing title="Want an answer like these?" />
+    </>
   );
 }

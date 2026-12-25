@@ -1,59 +1,57 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+const saved = () => {
+  try {
+    const t = localStorage.getItem("theme");
+    return t === "light" || t === "dark" ? t : null;
+  } catch {
+    return null;
+  }
+};
+
+/** True when the visitor asked their system for less motion. */
+export const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The visitor's choice; until they choose, the system's theme, also when that changes. */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem("theme");
-      if (saved === "light" || saved === "dark") return saved;
-    } catch {}
-    return "dark";
-  });
+  const [theme, setTheme] = useState(() => (document.documentElement.className === "dark" ? "dark" : "light"));
 
   useEffect(() => {
-    document.body.classList.remove("dark", "light");
-    document.body.classList.add(theme);
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {}
+    document.documentElement.className = theme;
   }, [theme]);
 
-  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const follow = () => !saved() && setTheme(mq.matches ? "dark" : "light");
+    mq.addEventListener("change", follow);
+    return () => mq.removeEventListener("change", follow);
+  }, []);
+
+  const toggle = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* private mode: the choice lasts until the page closes */
+    }
+  };
   return [theme, toggle];
 }
 
-export function useTyped(words, { type = 70, erase = 35, hold = 1400 } = {}) {
-  const [text, setText] = useState("");
-  const [i, setI] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
+/** True from the first moment the element is on screen. */
+export function useSeen() {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
   useEffect(() => {
-    const full = words[i % words.length];
-    let delay = deleting ? erase : type;
-    if (!deleting && text === full) delay = hold;
-    const id = setTimeout(() => {
-      if (!deleting && text === full) setDeleting(true);
-      else if (deleting && text === "") {
-        setDeleting(false);
-        setI((n) => n + 1);
-      } else setText(full.slice(0, text.length + (deleting ? -1 : 1)));
-    }, delay);
-    return () => clearTimeout(id);
-  }, [text, deleting, i, words, type, erase, hold]);
-
-  return text;
-}
-
-export function useReveal() {
-  const [shown, setShown] = useState(false);
-  const [node, setNode] = useState(null);
-  useEffect(() => {
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") return setShown(true);
+    if (!("IntersectionObserver" in window)) return setSeen(true);
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setShown(true); io.disconnect(); }
+      if (!e.isIntersecting) return;
+      setSeen(true);
+      io.disconnect();
     }, { threshold: 0.15 });
-    io.observe(node);
+    io.observe(ref.current);
     return () => io.disconnect();
-  }, [node]);
-  return [setNode, shown];
+  }, []);
+  return [ref, seen];
 }
